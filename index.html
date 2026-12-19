@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nicolas Gordillo — Machine Learning Researcher</title>
+<link rel="stylesheet" href="css/style.css">
+<header><a class="brand" href="#" aria-label="Nicolas Gordillo home">NG<span>.</span></a>
+<nav><a href="#research">Research</a><a href="#about">Experience</a><a href="documents/Nicolas-Gordillo.pdf" target="_blank">Résumé</a><a href="#contact">Contact</a></nav></header>
+<main><section class="intro"><div class="bio">
+<div class="eyebrow">Machine Learning Researcher</div>
+<h1>Nicolas <br>Gordillo</h1>
+<p>I work on interpretable machine learning for weather and climate prediction.</p>
+<div class="links"><a href="mailto:nicooljg@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a><a href="https://github.com/ngordillo"><img src="images/github.svg" alt="">GitHub</a><a href="https://www.linkedin.com/in/nicolas-gordillo-5278a3372/"><img src="images/linkedin.svg" alt="">LinkedIn</a></div></div>
+<figure>
+<div class="map"><canvas width="1600" height="910" aria-label="Pacific-centered map of sea surface temperature anomalies in November 2026"></canvas><div id="tip" hidden></div></div>
+<figcaption><div><strong>Sea surface temperature anomalies</strong><br><a id="noaa" href="https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/netcdf/">NOAA ERSSTv5</a> · 1971–2000 baseline</div>
+<div class="scale">≤ −5 °C <i></i> ≥ 5 °C</div></figcaption>
+<label class="timeline"><output id="month" for="period">Nov 2026</output><input aria-label="Month in 2026" id="period" type="range" min="0" max="10" value="10" step="1"></label>
+</figure></section>
+<section id="research">
+<div class="eyebrow">Featured research · First author · 2025</div>
+<div class="split feature"><div><h2>ProtoLNet</h2>
+<p class="lead">I adapted a neural network to predict temperatures in Anchorage, Alaska, two weeks ahead. It learned 30 rainfall patterns and where to look for each one.</p>
+<div class="links"><a href="https://doi.org/10.1175/AIES-D-24-0021.1">Read paper</a><a href="https://github.com/ngordillo/TLLTT">View code</a><a href="#network">Trace a forecast</a></div></div>
+<div class="finding"><h3>What drove the forecast?</h3><p>Just <strong>three or four patterns</strong> often contributed most of the winning score. For cold forecasts, the network picked up a signature of La Niña in the tropical Pacific.</p></div></div>
+<section id="network">
+<div class="nethead"><h3>Inside ProtoLNet</h3>
+<div class="controls"><button aria-pressed="true" data-case="cold">Cold forecast</button><button aria-pressed="false" data-case="warm">Warm forecast</button></div></div>
+<div class="machine">
+<div class="toolbar"><span>Anchorage, Alaska · Days 14–18</span><button id="play">Play walkthrough</button></div>
+<div id="stages" role="group" aria-label="Explore each layer of ProtoLNet"></div>
+<div class="readout" aria-live="polite"><div><span id="step"></span><h4 id="layer"></h4></div><p id="reason"></p></div>
+</div>
+<div class="netnote">Recorded CESM2 examples · Intermediate layers are schematic. <a href="https://github.com/ngordillo/TLLTT/blob/master/network.py">TensorFlow implementation</a></div>
+<div class="explore">
+<div class="study" aria-live="polite">
+<div><div class="label">Input rainfall anomalies <span><b>Dry</b> / <em>Wet</em></span></div><img id="sample" src="images/cold.png" alt="Tropical precipitation anomalies with the matching region highlighted">
+<div class="label" id="prototype">Closest match · Cold prototype 9</div><img id="match" src="images/coldmatch.png" alt="Precipitation pattern learned from a training example">
+<details id="location"><summary>Location weights for this prototype</summary><img id="weights" src="images/coldgrid.png" alt="Learned location weights, darker cells have more influence"><p>Darker cells give a match more weight. Each cell corresponds to a patch of the input map above.</p></details></div>
+<div class="result"><div class="label">Anchorage, Alaska · Days 14–18</div>
+<h3 id="outcome">Cold</h3><p id="explain">A dry band along the equator with wetter conditions to the north matched a La Niña-like pattern. Prototype 9 alone contributed about 1.2 of the 2.1 cold points.</p>
+<div class="label">Model score in points</div>
+<div class="score">Cold <i></i><output>2.1</output></div>
+<div class="score">Neutral <i></i><output>0.6</output></div>
+<div class="score">Warm <i></i><output>0.2</output></div></div></div>
+<aside>Maps and scores from <a href="https://mountainscholar.org/items/22fddb10-1670-48d2-ab71-8f2513bbd9b8">my thesis, figures 4.2 and 4.3</a>. The highest score determines the forecast.</aside></div></section>
+<div class="split"><h3>Testing across 50 runs</h3><div>I paired the models by random seed and data split to test how often each learned a useful signal. On held-out Anchorage data, ProtoLNet beat chance in 27 runs and the baseline CNN in 8. Each run classified five-day average temperatures as cold, neutral or warm.</div></div>
+<div class="split"><h3>From simulation to historical weather</h3><div>I split 550 simulated years into 350 for training, 100 for validation and 100 for testing. Then I tested whether the learned patterns carried over to ERA5, a reconstruction of historical weather. They did, with lower accuracy than in simulation. At Vancouver, accuracy improved when I kept the forecasts the model was most confident about.
+</div></div></section>
+<section id="about"><h2>Experience</h2>
+<div class="split"><div><small>2025–present · UW–Madison</small><h3>Machine Learning Research Associate</h3></div><div>I built a PyTorch U-Net to predict mid-tropospheric heights from global weather analyses. I also scripted adjoint sensitivity experiments in Python to trace how initial conditions affect forecasts from the Weather Research and Forecasting model.</div></div>
+<div class="split"><div><small>2021–2025 · Colorado State University</small><h3>Climate Machine Learning Researcher</h3></div><div>In the Barnes Research Group, I adapted ProtoLNet in TensorFlow and automated climate data processing and visualization with xarray and Dask. I presented the work at the 2023 and 2024 American Meteorological Society annual meetings.</div></div>
+<div class="split"><h3>Education</h3><div>M.S. Atmospheric Science, Colorado State University, 2024<br>B.S. Atmospheric and Oceanic Sciences and B.S. Computer Science, UW–Madison, 2021</div></div></section>
+<script src="js/network.js"></script>
+<script src="js/forecast.js"></script>
+<footer id="contact"><h2>Contact</h2><a href="mailto:nicooljg@gmail.com">nicooljg@gmail.com</a></footer></main>
+<script src="js/vendor/d3.js"></script><script src="js/vendor/topo.js"></script><script src="data/map.js"></script><script src="data/sst.js"></script><script src="js/climate.js"></script></html>
